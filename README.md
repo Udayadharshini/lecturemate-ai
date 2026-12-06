@@ -1,36 +1,119 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# LectureMate AI – AI-Powered Study Notes Assistant
 
-## Getting Started
+LectureMate AI is an AI-powered study assistant designed to help students understand their lecture notes more effectively. It allows students to enter their study notes, ask questions, and generate simple, structured summaries using Google's Gemini API.
 
-First, run the development server:
+## Features
+
+- **AI Question Answering:** Ask questions based on your provided study notes.
+- **Study Summary:** Generate concise summaries with introductions, key concepts, and important points.
+- **Streaming Responses:** Receive AI-generated responses through a streaming API.
+- **Markdown Formatting:** Displays answers with headings, bold text, and bullet points.
+- **Quick Questions:** Use suggested questions to get started quickly.
+- **Input Validation:** Checks empty inputs and character limits.
+- **Error Handling:** Displays helpful messages when requests fail.
+- **Clear Option:** Reset notes, questions, answers, and summaries.
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| React.js | Frontend user interface |
+| Next.js | Full-stack application framework |
+| JavaScript | Application logic |
+| Tailwind CSS | User interface styling |
+| Google Gemini API | AI-powered responses |
+| React Markdown | Formatting AI-generated content |
+| Git & GitHub | Version control and source code management |
+| Vercel | Planned deployment platform |
+
+## How It Works
+
+1. Students paste their lecture notes into the application.
+2. Students enter a question or select a suggested question.
+3. The frontend sends the notes and question to the Next.js API route.
+4. The backend securely communicates with the Gemini API.
+5. Gemini generates a response based on the provided notes.
+6. The response is streamed back and displayed in the application.
+
+## Installation and Setup
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Udayadharshini/lecturemate-ai.git
+```
+
+### 2. Navigate to the project folder
+
+```bash
+cd lecturemate-ai
+```
+
+### 3. Install dependencies
+
+```bash
+npm install
+```
+
+### 4. Configure the environment variable
+
+Create a `.env.local` file in the project root and add:
+
+```env
+GEMINI_API_KEY=your_gemini_api_key_here
+```
+
+Replace the placeholder with your own Gemini API key.
+
+### 5. Start the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Environment Variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Variable | Description |
+|---|---|
+| GEMINI_API_KEY | Google Gemini API key used by the backend |
 
-## Learn More
+**Security:** Never upload `.env.local` or expose your API key in frontend code or public repositories.
 
-To learn more about Next.js, take a look at the following resources:
+## Project Structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```text
+lecturemate-ai/
+│
+├── app/
+│   ├── api/
+│   │   └── ask/
+│   │       └── route.js
+│   ├── page.js
+│   ├── layout.js
+│   └── globals.css
+│
+├── public/
+├── .env.example
+├── .gitignore
+├── package.json
+└── README.md
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Future Improvements
 
-## Deploy on Vercel
+- Additional study tools and learning features.
+- Improved response performance and reliability.
+- Enhanced mobile responsiveness.
+- Public deployment and live application testing.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Author
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**Udaya Dharshini**
+
+GitHub: [Udayadharshini](https://github.com/Udayadharshini)
+
+---
+
+Built to make learning easier with AI.
