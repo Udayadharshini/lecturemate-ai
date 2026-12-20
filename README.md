@@ -97,9 +97,11 @@ lecturemate-ai/
 │   │   ├── build-cloud-index/
 │   │   ├── build-index/
 │   │   ├── chat-history/
+│   │   │   └── [id]/
 │   │   ├── cloud-rag/
 │   │   ├── cloud-upload/
 │   │   ├── documents/
+│   │   │   └── [id]/
 │   │   ├── rag/
 │   │   └── upload/
 │   |
@@ -151,12 +153,12 @@ Add the following variables using your own credentials:
 
 ```env
 GEMINI_API_KEY=your_gemini_api_key
+
 NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_publishable_key
+
 SUPABASE_SECRET_KEY=your_supabase_secret_key
 ```
-
-Never share or commit your actual API keys or secret credentials.
 
 ### 5. Start the development server
 
@@ -179,6 +181,7 @@ The application was tested with document-based questions to verify:
 ## Future Improvements
 
 - User authentication and document ownership.
+- API access protection and rate limiting.
 - Enhanced document processing.
 - Support for additional document formats.
 - Improved retrieval accuracy.
