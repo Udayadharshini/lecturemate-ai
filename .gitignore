@@ -40,3 +40,12 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Uploaded documents and generated files
+/uploads/
+/documents/
+*.pdf
+
+# Backup and temporary files
+app/page-backup.js
+test.txt.txt
