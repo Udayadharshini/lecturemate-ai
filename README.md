@@ -4,8 +4,6 @@ An AI-powered study assistant that helps students understand their study materia
 
 **Live Application:** https://lecturemate-ai-alpha.vercel.app/
 
-**GitHub Repository:** https://github.com/Udayadharshini/lecturemate-ai
-
 ## Overview
 
 LectureMate AI uses Retrieval-Augmented Generation (RAG) to provide context-aware answers from uploaded study documents.
