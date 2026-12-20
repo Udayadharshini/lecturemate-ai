@@ -55,35 +55,45 @@ Instead of generating answers from general knowledge alone, the application retr
 ## System Architecture
 
 ```text
-         STUDENT
-            |
-            v
-      NEXT.JS FRONTEND
-            |
-            v
-       NEXT.JS API
-            |
-      PDF PROCESSING
-            |
-       TEXT CHUNKING
-            |
+          STUDENT
+             |
+             v
+       NEXT.JS FRONTEND
+             |
+             v
+          NEXT.JS API
+             |
+      PDF TEXT EXTRACTION
+             |
+        TEXT CHUNKING
+             |
       GEMINI EMBEDDINGS
-            |
-            v
+             |
+             v
      SUPABASE DATABASE
-      (pgvector)
-            |
-      VECTOR RETRIEVAL
-            |
-      RELEVANT CONTEXT
-            |
-            v
-       GEMINI API
-            |
-       AI RESPONSE
-            |
-            v
-      ANSWER + SOURCES
+        (pgvector)
+
+    -------------------------
+
+       STUDENT ASKS QUESTION
+             |
+             v
+      QUESTION EMBEDDING
+             |
+             v
+    SUPABASE VECTOR SEARCH
+             |
+             v
+    RELEVANT DOCUMENT CONTEXT
+             |
+             v
+          GEMINI API
+             |
+             v
+      ANSWER GENERATION
+             |
+             v
+       ANSWER + SOURCES
 ```
 
 ## Project Structure
