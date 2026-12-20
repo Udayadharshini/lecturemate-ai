@@ -2,7 +2,7 @@
 
 An AI-powered study assistant that helps students understand their study materials by uploading PDF documents and asking questions based on their content.
 
-**Live Application:** https://lecturemate-ai-alpha.vercel.app/
+**Live Application:** lecturemate-ai-alpha.vercel.app
 
 **GitHub Repository:** https://github.com/Udayadharshini/lecturemate-ai
 
