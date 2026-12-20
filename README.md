@@ -1,39 +1,129 @@
-# LectureMate AI – AI-Powered Study Notes Assistant
+# LectureMate AI – RAG-Powered Study Assistant
 
-LectureMate AI is an AI-powered study assistant designed to help students understand their lecture notes more effectively. It allows students to enter their study notes, ask questions, and generate simple, structured summaries using Google's Gemini API.
+An AI-powered study assistant that helps students understand their study materials by uploading PDF documents and asking questions based on their content.
+
+**Live Application:** https://lecturemate-ai-alpha.vercel.app/
+
+**GitHub Repository:** https://github.com/Udayadharshini/lecturemate-ai
+
+## Overview
+
+LectureMate AI uses Retrieval-Augmented Generation (RAG) to provide context-aware answers from uploaded study documents.
+
+Instead of generating answers from general knowledge alone, the application retrieves relevant passages from uploaded PDFs and uses Google's Gemini API to generate answers grounded in those documents.
 
 ## Features
 
-- **AI Question Answering:** Ask questions based on your provided study notes.
-- **Study Summary:** Generate concise summaries with introductions, key concepts, and important points.
-- **Streaming Responses:** Receive AI-generated responses through a streaming API.
-- **Markdown Formatting:** Displays answers with headings, bold text, and bullet points.
-- **Quick Questions:** Use suggested questions to get started quickly.
-- **Input Validation:** Checks empty inputs and character limits.
-- **Error Handling:** Displays helpful messages when requests fail.
-- **Clear Option:** Reset notes, questions, answers, and summaries.
+- **PDF Upload:** Upload study materials in PDF format.
+- **Cloud Storage:** Store uploaded documents using Supabase Storage.
+- **Text Extraction:** Extract text from uploaded PDF documents.
+- **Text Chunking:** Divide documents into smaller sections for efficient retrieval.
+- **AI Embeddings:** Generate document embeddings using Gemini.
+- **Vector Search:** Retrieve relevant document sections using Supabase vector search.
+- **RAG Question Answering:** Generate answers using retrieved document context.
+- **Source References:** Display relevant passages used to generate answers.
+- **Multiple Documents:** Manage and query uploaded study materials.
+- **Chat History:** Save, reopen, continue, and delete previous conversations.
+- **Error Handling:** Display appropriate loading and error states.
 
 ## Technology Stack
 
 | Technology | Purpose |
 |---|---|
+| Next.js | Full-stack application |
 | React.js | Frontend user interface |
-| Next.js | Full-stack application framework |
 | JavaScript | Application logic |
-| Tailwind CSS | User interface styling |
-| Google Gemini API | AI-powered responses |
-| React Markdown | Formatting AI-generated content |
-| Git & GitHub | Version control and source code management |
-| Vercel | Planned deployment platform |
+| Tailwind CSS | Styling |
+| Google Gemini API | AI responses and embeddings |
+| Supabase | Cloud storage and database |
+| PostgreSQL + pgvector | Vector storage and similarity search |
+| React Markdown | Formatted AI responses |
+| Vercel | Application deployment |
+| Git & GitHub | Version control |
 
 ## How It Works
 
-1. Students paste their lecture notes into the application.
-2. Students enter a question or select a suggested question.
-3. The frontend sends the notes and question to the Next.js API route.
-4. The backend securely communicates with the Gemini API.
-5. Gemini generates a response based on the provided notes.
-6. The response is streamed back and displayed in the application.
+1. The student uploads a PDF document.
+2. The application extracts text from the PDF.
+3. The extracted text is divided into smaller chunks.
+4. Gemini generates embeddings for the document chunks.
+5. The chunks and embeddings are stored in Supabase.
+6. The student asks a question about the uploaded material.
+7. The question is converted into an embedding.
+8. Supabase performs similarity search to retrieve relevant passages.
+9. Gemini generates an answer using the retrieved context.
+10. The application displays the answer along with relevant source passages.
+
+## System Architecture
+
+```text
+         STUDENT
+            |
+            v
+      NEXT.JS FRONTEND
+            |
+            v
+       NEXT.JS API
+            |
+      PDF PROCESSING
+            |
+       TEXT CHUNKING
+            |
+      GEMINI EMBEDDINGS
+            |
+            v
+     SUPABASE DATABASE
+      (pgvector)
+            |
+      VECTOR RETRIEVAL
+            |
+      RELEVANT CONTEXT
+            |
+            v
+       GEMINI API
+            |
+       AI RESPONSE
+            |
+            v
+      ANSWER + SOURCES
+```
+
+## Project Structure
+
+```text
+lecturemate-ai/
+|
+├── app/
+│   ├── api/
+│   │   ├── ask/
+│   │   ├── build-cloud-index/
+│   │   ├── build-index/
+│   │   ├── chat-history/
+│   │   ├── cloud-rag/
+│   │   ├── cloud-upload/
+│   │   ├── documents/
+│   │   ├── rag/
+│   │   └── upload/
+│   |
+│   ├── lib/
+│   │   ├── chunk-text.js
+│   │   ├── create-embedding.js
+│   │   ├── generate-cloud-rag-answer.js
+│   │   ├── read-cloud-pdf.js
+│   │   ├── retrieve-cloud.js
+│   │   ├── similarity.js
+│   │   ├── supabase-admin.js
+│   │   └── supabase.js
+│   |
+│   ├── page.js
+│   └── globals.css
+|
+├── public/
+├── .env.example
+├── .gitignore
+├── package.json
+└── README.md
+```
 
 ## Installation and Setup
 
@@ -43,7 +133,7 @@ LectureMate AI is an AI-powered study assistant designed to help students unders
 git clone https://github.com/Udayadharshini/lecturemate-ai.git
 ```
 
-### 2. Navigate to the project folder
+### 2. Navigate to the project
 
 ```bash
 cd lecturemate-ai
@@ -55,15 +145,20 @@ cd lecturemate-ai
 npm install
 ```
 
-### 4. Configure the environment variable
+### 4. Configure environment variables
 
-Create a `.env.local` file in the project root and add:
+Create a `.env.local` file in the root directory.
+
+Add the following variables using your own credentials:
 
 ```env
-GEMINI_API_KEY=your_gemini_api_key_here
+GEMINI_API_KEY=your_gemini_api_key
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_publishable_key
+SUPABASE_SECRET_KEY=your_supabase_secret_key
 ```
 
-Replace the placeholder with your own Gemini API key.
+Never share or commit your actual API keys or secret credentials.
 
 ### 5. Start the development server
 
@@ -71,51 +166,38 @@ Replace the placeholder with your own Gemini API key.
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Open http://localhost:3000 in your browser.
 
-## Environment Variables
+## Testing
 
-| Variable | Description |
-|---|---|
-| GEMINI_API_KEY | Google Gemini API key used by the backend |
+The application was tested with document-based questions to verify:
 
-**Security:** Never upload `.env.local` or expose your API key in frontend code or public repositories.
-
-## Project Structure
-
-```text
-lecturemate-ai/
-│
-├── app/
-│   ├── api/
-│   │   └── ask/
-│   │       └── route.js
-│   ├── page.js
-│   ├── layout.js
-│   └── globals.css
-│
-├── public/
-├── .env.example
-├── .gitignore
-├── package.json
-└── README.md
-```
+- Relevant information retrieval from uploaded PDFs.
+- AI-generated answers grounded in document content.
+- Display of retrieved source passages.
+- Appropriate responses when requested information is unavailable in the uploaded document.
+- Document and conversation management.
 
 ## Future Improvements
 
-- Additional study tools and learning features.
-- Improved response performance and reliability.
-- Enhanced mobile responsiveness.
-- Public deployment and live application testing.
+- User authentication and document ownership.
+- Enhanced document processing.
+- Support for additional document formats.
+- Improved retrieval accuracy.
+- More advanced study and learning tools.
 
 ## Author
 
 **Udaya Dharshini**
 
-GitHub: [Udayadharshini](https://github.com/Udayadharshini)
+B.Tech – Computer Science and Engineering (Artificial Intelligence)
 
-Vercel: https://lecturemate-9ptywkwi0-udayadharshinis-projects.vercel.app/
+GitHub: https://github.com/Udayadharshini
+
+## Deployment
+
+Live Application: https://lecturemate-ai-alpha.vercel.app/
 
 ---
 
-Built to make learning easier with AI.
+*Built with Next.js, Gemini API and Supabase to make studying smarter through Retrieval-Augmented Generation.*
